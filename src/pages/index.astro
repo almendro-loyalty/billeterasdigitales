@@ -1,0 +1,90 @@
+---
+import Base from '../layouts/Base.astro';
+import Almendro from '../components/Almendro.astro';
+import PlanoMini from '../components/PlanoMini.astro';
+import Cota from '../components/Cota.astro';
+import { LAMINAS } from '../data/site';
+---
+<Base
+  title="Billeteras digitales: cómo funciona un pago | Plano"
+  description="Billeteras digitales explicadas en planos: qué pasa entre tu celular, el banco y el comercio cuando pagas con QR, NFC o transferencia, y qué revisar."
+  path="/"
+  sticky
+>
+  <section class="hero">
+    <div class="hero-g">
+      <div>
+        <span class="kicker">Lámina 00 · Índice del plano</span>
+        <h1>Billeteras digitales explicadas en planos: cómo viaja tu pago</h1>
+        <p class="lead">Pagas con el celular y en un segundo el comercio dice «listo». En medio hubo un recorrido con varias estaciones. Aquí lo dibujamos paso por paso, con cada pieza nombrada, para que sepas qué pasa con tu dinero y qué revisar.</p>
+        <div class="acc">
+          <a class="btn" href="/como-funciona-un-pago-con-qr/#plano">Ver el plano completo</a>
+          <a class="btn sec" href="/que-es-una-billetera-digital/">Qué es una billetera digital</a>
+        </div>
+      </div>
+      <figure class="plano-mini" style="margin:0">
+        <PlanoMini />
+        <div class="cajetin" aria-hidden="true"><span>LÁMINA 03</span><span>ESCALA 1:1</span><span class="cj-t">PAGO CON QR</span></div>
+      </figure>
+    </div>
+  </section>
+
+  <article class="prosa">
+    <h2>Billeteras digitales: el recorrido de un pago, pieza por pieza</h2>
+    <p>Una billetera digital es una app que te deja pagar, cobrar o guardar tarjetas desde el celular. Todas, sin importar el país ni la marca, trabajan con las mismas tres piezas:</p>
+    <ol class="recorrido">
+      <li><b>Tu celular.</b> Es la puerta de entrada. Ahí confirmas el pago con tu huella, tu cara o un PIN. El celular no guarda billetes: guarda una forma de llegar a tu dinero.</li>
+      <li><b>Quien guarda tu dinero.</b> Puede ser tu banco, la empresa que emite tu tarjeta o la propia empresa de la billetera si tienes un saldo dentro de la app. Esa entidad revisa que tengas fondos y aprueba o rechaza el pago.</li>
+      <li><b>El comercio.</b> Recibe el aviso de que el pago fue aprobado y, después, el dinero en su cuenta. El aviso y el dinero no siempre llegan al mismo tiempo.</li>
+    </ol>
+    <p>Entre una pieza y otra viajan mensajes: «quiero pagar esto», «¿tiene fondos?», «aprobado», «recibido». Lo que cambia entre un QR, un pago por NFC o una transferencia es por dónde viajan esos mensajes y quién participa. Cada lámina de este plano dibuja uno de esos caminos.</p>
+
+    <Cota label="LAS LÁMINAS" />
+    <h2>Las láminas del plano</h2>
+    <p>Empieza por la que responda tu duda. Cada lámina tiene su cajetín en la esquina con el número y el tema, como los planos de una obra.</p>
+  </article>
+  <ul class="laminas">
+    {LAMINAS.map((l) => (
+      <li><span class="n">LÁMINA {l.n}</span><a href={l.href}>{l.t}</a><p>{l.d}</p></li>
+    ))}
+  </ul>
+
+  <article class="prosa">
+    <Cota label="COMPARATIVA" />
+    <h2>Cuatro maneras de pagar con el celular</h2>
+    <p>Las billeteras digitales combinan estas cuatro formas de pago. Una misma app puede ofrecer varias; lo importante es saber cuál estás usando en cada momento, porque cada una tiene reglas distintas.</p>
+    <div class="tabla"><table>
+      <thead><tr><th>Forma</th><th>Qué haces</th><th>Qué viaja</th><th>Qué revisas</th></tr></thead>
+      <tbody>
+        <tr><td><b>QR</b></td><td>Escaneas un código del comercio (o el comercio escanea el tuyo).</td><td>Los datos del comercio y el monto; tu app manda la orden de pago.</td><td>Que el nombre del comercio y el monto en tu pantalla sean los correctos antes de confirmar.</td></tr>
+        <tr><td><b>NFC</b></td><td>Acercas el celular a la terminal.</td><td>Un número sustituto de tu tarjeta (token) y un código de un solo uso.</td><td>El monto en la terminal y la notificación de tu banco o de tu billetera después.</td></tr>
+        <tr><td><b>Transferencia inmediata</b></td><td>Envías dinero a una cuenta, a un número de teléfono o a un alias.</td><td>Una orden de cuenta a cuenta.</td><td>El nombre de quien recibe: en general no se puede deshacer.</td></tr>
+        <tr><td><b>Pago en línea</b></td><td>Eliges la billetera al pagar en una tienda en internet.</td><td>Un token de tu tarjeta o un cargo a tu saldo.</td><td>Que estés en el sitio correcto y que el cargo coincida con tu compra.</td></tr>
+      </tbody>
+    </table></div>
+
+    <Cota label="REVISIÓN" />
+    <h2>Qué revisar antes de usar una billetera digital</h2>
+    <p>No te decimos cuál billetera usar: eso depende de tu país, de tu banco y de para qué la quieres. Lo que sí sirve en cualquier lugar es esta lista de revisión. Si una billetera no te deja responder estas preguntas con claridad, sigue buscando.</p>
+    <ul class="revisa">
+      <li><b>¿Quién guarda tu dinero?</b> Busca en las condiciones de uso el nombre de la entidad que tiene tu saldo y comprueba en el sitio del supervisor financiero de tu país que esté autorizada.</li>
+      <li><b>¿Qué pasa si pierdes el celular?</b> Debes poder bloquear la billetera desde otro dispositivo o llamando a un número de atención.</li>
+      <li><b>¿Qué te cobran?</b> Lee la tabla de comisiones: por enviar, por retirar, por recibir y por mantener la cuenta. Si no la encuentras, pregunta por escrito.</li>
+      <li><b>¿Cómo confirmas cada pago?</b> Lo ideal es que pida huella, cara o PIN en cada pago, no solo al abrir la app.</li>
+      <li><b>¿Dónde reclamas?</b> Anota el canal de reclamos de la billetera y el de la autoridad de protección al consumidor financiero de tu país.</li>
+    </ul>
+    <p>Para entender cada punto a fondo, la <a href="/que-es-una-billetera-digital/">lámina 01</a> explica los tipos de billetera y quién cuida tu dinero en cada caso.</p>
+
+    <Cota label="CÓMO LEER" />
+    <h2>Cómo leer estos planos</h2>
+    <p>Un plano de obra no opina: muestra dónde va cada pieza y cuánto mide. Estas láminas hacen lo mismo con los pagos. Usamos tres convenciones:</p>
+    <ul>
+      <li><b>Flechas:</b> el sentido en que viaja un mensaje o el dinero.</li>
+      <li><b>Cotas</b> (las líneas con topes en los extremos): lo que ocurre en cada tramo, por ejemplo «valida» o «recibe».</li>
+      <li><b>Visto bueno verde:</b> el punto en que el pago queda aprobado.</li>
+    </ul>
+    <p>No nombramos billeteras, bancos ni reguladores, ni damos cifras de un país: cambian seguido y no queremos que leas un dato viejo. En su lugar te decimos dónde comprobar cada cosa. Si tienes un negocio y quieres entender cómo tus clientes pagan con el celular, empieza por el <a href="/como-funciona-un-pago-con-qr/">plano interactivo del pago con QR</a>; si te interesa que vuelvan, sigue con <a href="/pagos-moviles-y-programas-de-lealtad/">pagos móviles y programas de lealtad</a>.</p>
+  </article>
+
+  <Almendro campaign="home" />
+</Base>

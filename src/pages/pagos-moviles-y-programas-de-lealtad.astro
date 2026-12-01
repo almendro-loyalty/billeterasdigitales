@@ -1,0 +1,88 @@
+---
+import Base from '../layouts/Base.astro';
+import Migas from '../components/Migas.astro';
+import Cajetin from '../components/Cajetin.astro';
+import Cota from '../components/Cota.astro';
+import Sigue from '../components/Sigue.astro';
+import Almendro from '../components/Almendro.astro';
+import Transicion from '../components/Transicion.astro';
+import { breadcrumbLd, faqLd } from '../data/site';
+const migas = [{ name: 'Inicio', path: '/' }, { name: 'Pagos móviles y lealtad', path: '/pagos-moviles-y-programas-de-lealtad/' }];
+const faq = [
+  { q: '¿La tarjeta de lealtad en el Wallet sirve para pagar?', a: 'No. Es un pase: identifica al cliente y lleva su avance en el programa. El pago se hace con la tarjeta de pago, el QR o la transferencia de siempre.' },
+  { q: '¿Mi cliente tiene que descargar una app?', a: 'Con una tarjeta de lealtad que se guarda en la billetera del teléfono, no: la billetera ya viene en el celular. Con un programa dentro de una app propia del negocio, sí.' },
+  { q: '¿Qué datos ve el negocio?', a: 'Los que el programa pide al registrarse y la actividad dentro del programa, como las visitas. No ve los datos de la tarjeta de pago del cliente.' },
+];
+---
+<Base
+  title="Pagos móviles y programas de lealtad: cómo se conectan"
+  description="Dónde encaja la tarjeta de lealtad en el Wallet de tu cliente: lealtad ligada al pago o tarjeta propia, qué datos viajan y qué conviene a un negocio."
+  path="/pagos-moviles-y-programas-de-lealtad/"
+  ld={[breadcrumbLd(migas), faqLd(faq)]}
+  sticky
+>
+  <Migas items={migas} />
+  <header class="lam-head">
+    <h1>Pagos y lealtad: dónde encaja tu tarjeta en el Wallet</h1>
+    <Cajetin n="05" tema="Pagos y lealtad" />
+    <p class="lead">Tu cliente ya paga con el celular. Esta lámina dibuja cómo un programa de lealtad puede vivir en ese mismo celular, qué opciones hay para un negocio y qué datos viajan en cada una.</p>
+  </header>
+
+  <article class="prosa">
+    <h2>Dos planos distintos: el pago y la lealtad</h2>
+    <p>En las láminas anteriores dibujamos el recorrido del dinero: del celular a quien guarda tu dinero y de ahí al comercio. Un programa de lealtad es otro plano, paralelo: no mueve dinero, mueve <b>reconocimiento</b>. Su trabajo es registrar que un cliente volvió y darle una razón para volver otra vez.</p>
+    <p>Los dos planos se cruzan en un solo punto: el momento en que el cliente está frente a la caja, con el celular en la mano. Ahí es donde un negocio puede ganar o perder la siguiente visita.</p>
+
+    <Cota label="OPCIONES" />
+    <h2>Tres formas de conectar pagos móviles y lealtad</h2>
+    <h3>1. Lealtad ligada a la tarjeta de pago</h3>
+    <p>Algunos bancos y emisores premian el uso de su tarjeta: acumulas beneficios cada vez que pagas con ella, en cualquier comercio. Para el cliente es cómodo, pero el programa es del banco, no del negocio. El comercio no sabe quién volvió y no puede ofrecer nada propio.</p>
+    <h3>2. Lealtad dentro de una app del negocio</h3>
+    <p>El negocio tiene su propia app con su programa. Puede ser muy completa, pero pide al cliente descargar una app más, crear una cuenta y acordarse de abrirla en la caja. Para un negocio pequeño, ese primer paso suele ser el más difícil.</p>
+    <h3>3. Tarjeta de lealtad en la billetera del teléfono</h3>
+    <p>El negocio crea una tarjeta que el cliente guarda en la billetera que ya trae su celular, junto a sus tarjetas de pago. No hay app que descargar: el cliente escanea un QR en la caja y la tarjeta queda guardada. En cada visita, el negocio la sella y el avance se actualiza solo en el celular del cliente.</p>
+    <div class="tabla"><table>
+      <thead><tr><th>Forma</th><th>De quién es el programa</th><th>Qué necesita el cliente</th><th>Qué sabe el negocio</th></tr></thead>
+      <tbody>
+        <tr><td>Ligada a la tarjeta de pago</td><td>Del banco o emisor</td><td>Pagar con esa tarjeta</td><td>Nada sobre quién vuelve</td></tr>
+        <tr><td>App del negocio</td><td>Del negocio</td><td>Descargar la app y abrirla</td><td>Visitas de quien la usa</td></tr>
+        <tr><td>Tarjeta en el Wallet</td><td>Del negocio</td><td>Escanear un QR una vez</td><td>Quién vuelve y quién dejó de venir</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>Qué viaja en cada visita</h2>
+    <p>Siguiendo la misma convención de las otras láminas, este es el recorrido de una visita con tarjeta de lealtad en el Wallet:</p>
+    <ol class="recorrido">
+      <li><b>El cliente paga</b> como siempre: QR, NFC, transferencia, tarjeta o efectivo. Ese plano no cambia.</li>
+      <li><b>Muestra su tarjeta de lealtad</b> desde la billetera del teléfono.</li>
+      <li><b>El negocio la sella</b> desde su panel o su celular.</li>
+      <li><b>La tarjeta se actualiza</b> en el celular del cliente con su nuevo avance.</li>
+      <li><b>Cuando completa la tarjeta</b>, recibe su premio en la siguiente visita.</li>
+    </ol>
+    <div class="nota-plano"><b>Nota de plano</b><p>El programa de lealtad no toca los datos de pago. El banco no se entera del programa y el programa no ve la tarjeta de pago. Son dos planos separados que conviven en el mismo celular.</p></div>
+
+    <Cota label="DISEÑO" />
+    <h2>Sellos o premios por gasto: qué es más simple</h2>
+    <p>Los programas por puntos dan un valor por cada unidad gastada y el cliente canjea cuando junta cierta cantidad. Son flexibles, pero obligan a explicar cuánto vale cada punto y a llevar cuentas. Para un negocio pequeño, una tarjeta de sellos suele ser más simple: una visita o una compra, un sello; al completar la tarjeta, un premio claro. El cliente entiende de un vistazo cuánto le falta.</p>
+    <p>Tres decisiones antes de empezar:</p>
+    <ul class="revisa">
+      <li><b>Qué cuenta como visita:</b> cualquier compra o una compra mínima. Escríbelo en la tarjeta.</li>
+      <li><b>Cuántos sellos:</b> pocos para un negocio de visitas frecuentes, más si la visita es ocasional. Hazlo alcanzable.</li>
+      <li><b>Qué premio:</b> algo que el cliente quiera y que a ti te cueste poco, como un producto de tu propio menú.</li>
+    </ul>
+
+    <Transicion campaign="transicion" titulo="Por qué la tarjeta de lealtad tiene que vivir en el celular" />
+
+    <h2>Cómo se ve en la práctica</h2>
+    <p>El cliente termina de pagar con su celular. En la caja hay un QR con el logo del negocio: lo escanea y su tarjeta de lealtad queda guardada en la billetera, junto a la tarjeta con la que acaba de pagar. La próxima vez, la muestra, el negocio la sella con un toque y el cliente ve su avance. Si pasa un tiempo sin volver, el negocio puede mandarle una notificación a esa misma tarjeta.</p>
+    <p>Para entender el recorrido del pago que ocurre antes, dibuja tu caso en el <a href="/como-funciona-un-pago-con-qr/">plano interactivo del pago con QR</a>. Si quieres saber más sobre la billetera del teléfono donde vive la tarjeta, ve a <a href="/que-es-una-billetera-digital/">qué es una billetera digital</a>.</p>
+
+    <section class="faq">
+      <h2>Preguntas frecuentes</h2>
+      {faq.map((f) => (<><h3>{f.q}</h3><p>{f.a}</p></>))}
+    </section>
+  </article>
+
+  <Almendro campaign="transicion" ampliada />
+  <div class="prosa"><Sigue path="/pagos-moviles-y-programas-de-lealtad/" /></div>
+</Base>

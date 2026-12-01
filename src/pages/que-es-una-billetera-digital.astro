@@ -1,0 +1,112 @@
+---
+import Base from '../layouts/Base.astro';
+import Migas from '../components/Migas.astro';
+import Cajetin from '../components/Cajetin.astro';
+import Cota from '../components/Cota.astro';
+import Sigue from '../components/Sigue.astro';
+import { breadcrumbLd, faqLd } from '../data/site';
+const migas = [{ name: 'Inicio', path: '/' }, { name: 'Qué es una billetera digital', path: '/que-es-una-billetera-digital/' }];
+const faq = [
+  { q: '¿Una billetera digital es lo mismo que una cuenta de banco?', a: 'No siempre. Algunas billeteras son la app de una cuenta de banco; otras guardan un saldo de dinero electrónico emitido por una empresa autorizada que no es un banco; y otras solo guardan tus tarjetas sin tener tu dinero. Las condiciones de uso dicen cuál es tu caso.' },
+  { q: '¿Necesito internet para pagar con una billetera digital?', a: 'Depende del método. Un pago con QR o una transferencia necesitan conexión en tu celular. Un pago NFC con tarjeta tokenizada puede funcionar algunas veces sin conexión, porque la terminal del comercio es la que se conecta; la billetera indica sus límites en su ayuda.' },
+  { q: '¿Es seguro guardar mis tarjetas en el celular?', a: 'Las billeteras que guardan tarjetas usan un número sustituto (token) en lugar del número real y piden huella, cara o PIN para pagar. El riesgo mayor suele estar en compartir claves o códigos con alguien que se hace pasar por tu banco.' },
+  { q: '¿Qué pasa con mi saldo si la empresa de la billetera cierra?', a: 'Depende de la regulación de tu país y del tipo de entidad. Pregunta a la billetera dónde guarda el dinero de sus clientes y si tu saldo está protegido por algún seguro o garantía; luego compruébalo en el sitio del supervisor financiero.' },
+];
+---
+<Base
+  title="Qué es una billetera digital y cómo cuida tu dinero"
+  description="Qué es una billetera digital, sus tres tipos, qué guarda tu celular, quién cuida tu dinero en cada caso y qué revisar antes de abrir una."
+  path="/que-es-una-billetera-digital/"
+  ld={[breadcrumbLd(migas), faqLd(faq)]}
+>
+  <Migas items={migas} />
+  <header class="lam-head">
+    <h1>Qué es una billetera digital, pieza por pieza</h1>
+    <Cajetin n="01" tema="Qué es una billetera" />
+    <p class="lead">Una billetera digital es una app con la que pagas, cobras, envías dinero o guardas tarjetas desde el celular. Detrás de esa definición corta hay tres tipos muy distintos, y saber cuál tienes cambia quién cuida tu dinero.</p>
+  </header>
+
+  <article class="prosa">
+    <h2>La definición, en una línea de plano</h2>
+    <p>Una <b>billetera digital</b> (también llamada billetera virtual, billetera electrónica o monedero electrónico) es un programa que te da acceso a medios de pago desde un dispositivo, casi siempre el celular. Lo importante de la definición es la palabra <b>acceso</b>: la app no es el dinero, es la puerta para llegar a él. El dinero está en una cuenta, en una tarjeta o en un saldo que guarda una entidad.</p>
+    <p>Por eso dos billeteras que se ven parecidas en la pantalla pueden ser muy distintas por dentro. Una puede ser solo un llavero de tarjetas; otra puede tener tu dinero depositado. La primera pregunta siempre es: <b>¿dónde está mi dinero cuando uso esta app?</b></p>
+
+    <Cota label="TIPOS" />
+    <h2>Los tres tipos de billetera digital</h2>
+    <h3>1. Billetera de tarjetas</h3>
+    <p>Guarda tus tarjetas de débito o crédito para pagar acercando el celular a la terminal o con un botón en tiendas en línea. No tiene saldo propio: cada pago se carga a la tarjeta que elegiste. Tu dinero sigue en tu banco, y las reglas de devoluciones, cargos no reconocidos y límites son las de esa tarjeta.</p>
+    <p>Este tipo suele venir con el sistema del teléfono, y muchas veces también sirve para guardar boletos, pases de abordar y tarjetas de lealtad. Por eso, cuando alguien dice «el Wallet», normalmente se refiere a esta billetera del teléfono.</p>
+
+    <h3>2. Billetera con saldo</h3>
+    <p>Aquí sí metes dinero dentro de la app: lo recargas desde una cuenta, en efectivo en un punto autorizado o porque alguien te lo envía. Con ese saldo pagas con QR, transfieres a otras personas o compras en línea. Quien guarda ese saldo puede ser un banco o una empresa autorizada para emitir dinero electrónico, según lo que permita la ley de cada país.</p>
+    <p>Este es el tipo en el que más importa revisar quién está detrás, porque tu dinero está en sus manos. Más abajo tienes cómo comprobarlo.</p>
+
+    <h3>3. App de tu banco con funciones de billetera</h3>
+    <p>Muchos bancos agregaron a su app pagos con QR, transferencias a un número de teléfono o tarjetas virtuales. Funciona como billetera, pero el dinero está en tu cuenta bancaria de siempre, con las protecciones que tenga esa cuenta.</p>
+
+    <div class="tabla"><table>
+      <thead><tr><th>Tipo</th><th>Dónde está tu dinero</th><th>Qué guarda el celular</th></tr></thead>
+      <tbody>
+        <tr><td>De tarjetas</td><td>En el banco que emitió la tarjeta</td><td>Un número sustituto (token) por cada tarjeta</td></tr>
+        <tr><td>Con saldo</td><td>En la entidad que emite la billetera</td><td>Tu sesión y la forma de confirmar pagos</td></tr>
+        <tr><td>App del banco</td><td>En tu cuenta bancaria</td><td>Tu sesión y la forma de confirmar pagos</td></tr>
+      </tbody>
+    </table></div>
+    <div class="nota-plano"><b>Nota de plano</b><p>Una misma app puede combinar tipos: tener saldo y, además, guardar tarjetas. En ese caso, fíjate en cada pago con qué fuente se está cobrando.</p></div>
+
+    <Cota label="PIEZAS" />
+    <h2>Qué guarda tu celular (y qué no)</h2>
+    <p>Una idea equivocada muy común es que el número de tu tarjeta viaja en cada pago con el celular. En una billetera de tarjetas, al agregar la tarjeta se genera un <b>token</b>: un número sustituto que solo sirve en ese dispositivo y que el emisor de tu tarjeta sabe traducir. Si alguien copiara ese token, no le serviría en otro teléfono ni en una tienda en línea como si fuera tu tarjeta.</p>
+    <p>Además, cada pago lleva un <b>código de un solo uso</b> que se calcula en el momento. Aunque alguien capture el mensaje de un pago, no puede repetirlo. Esto explica por qué pagar con el celular puede ser más seguro que entregar la tarjeta física.</p>
+    <p>Lo que el celular sí guarda es tu sesión: si alguien desbloquea tu teléfono, puede abrir tus apps. Por eso las billeteras piden huella, cara o PIN para pagar, y por eso el bloqueo de pantalla es la primera defensa.</p>
+
+    <h2>Cómo se mueve el dinero en cada caso</h2>
+    <p>El recorrido cambia según el método de pago, no según la marca de la billetera:</p>
+    <ul>
+      <li><b>Con NFC</b> (acercar el celular), el pago viaja como un pago con tarjeta: terminal, procesador del comercio, red de tarjetas y emisor. Lo explicamos en la <a href="/pagos-nfc-explicados/">lámina 04</a>.</li>
+      <li><b>Con QR</b>, tu app manda una orden de pago a quien guarda tu dinero y este la pasa al comercio. Puedes dibujar ese recorrido en el <a href="/como-funciona-un-pago-con-qr/">plano interactivo del pago con QR</a>.</li>
+      <li><b>Con transferencia inmediata</b>, el dinero va de cuenta a cuenta por un sistema que conecta a las entidades. Lo ves en la <a href="/transferencias-inmediatas/">lámina 02</a>.</li>
+    </ul>
+
+    <Cota label="REVISIÓN" />
+    <h2>Cómo comprobar quién cuida tu dinero</h2>
+    <p>No hace falta saber de finanzas. Son cuatro pasos y te toman unos minutos:</p>
+    <ol class="recorrido">
+      <li><b>Busca el nombre legal.</b> En las condiciones de uso o en el pie del sitio de la billetera aparece la razón social de la empresa que te da el servicio. No es el nombre comercial de la app.</li>
+      <li><b>Búscalo en el supervisor financiero.</b> Cada país tiene una autoridad que supervisa bancos y entidades de pago, y casi todas publican un listado de entidades autorizadas. Entra escribiendo tú la dirección del sitio oficial, no desde un enlace que te mandaron.</li>
+      <li><b>Lee qué tipo de autorización tiene.</b> No es lo mismo un banco que una empresa de dinero electrónico o un comercio que solo procesa pagos. La autorización dice qué puede hacer con tu dinero.</li>
+      <li><b>Pregunta por la protección de tu saldo.</b> Algunos países cubren ciertos depósitos con un seguro o fondo de garantía y otros exigen que el dinero de los clientes esté separado del de la empresa. Pregúntale a la billetera por escrito y compara con lo que dice el supervisor.</li>
+    </ol>
+
+    <h2>Ventajas y límites, sin vender nada</h2>
+    <div class="tabla"><table>
+      <thead><tr><th>Ventajas</th><th>Límites</th></tr></thead>
+      <tbody>
+        <tr><td>No cargas efectivo ni tarjetas físicas.</td><td>Si se acaba la batería o no hay conexión, algunos métodos no funcionan.</td></tr>
+        <tr><td>El token y el código de un solo uso protegen tu tarjeta.</td><td>Un descuido con tus claves puede vaciar tu saldo; los engaños por mensaje son frecuentes.</td></tr>
+        <tr><td>Ves cada pago al momento en tu historial.</td><td>Las comisiones cambian entre billeteras y no siempre están a la vista.</td></tr>
+        <tr><td>Envías dinero a otra persona en segundos.</td><td>Una transferencia enviada por error, en general, no se puede deshacer por tu cuenta.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>Las billeteras y los comercios</h2>
+    <p>Para un negocio, aceptar billeteras digitales significa cobrar con QR, con una terminal que lea NFC o recibiendo transferencias. Cada opción tiene su comisión y su tiempo para que el dinero llegue a la cuenta. Además, el celular de tu cliente sirve para algo más que pagar: puede guardar la tarjeta de lealtad de tu negocio junto a sus tarjetas de pago. Lo explicamos en <a href="/pagos-moviles-y-programas-de-lealtad/">pagos móviles y programas de lealtad</a>.</p>
+
+    <Cota label="ANTES DE ABRIR" />
+    <h2>Lista de revisión antes de abrir una billetera</h2>
+    <ul class="revisa">
+      <li>Sé con qué tipo de billetera estoy (de tarjetas, con saldo o app del banco).</li>
+      <li>Encontré el nombre legal de la empresa y su autorización en el supervisor financiero.</li>
+      <li>Leí la tabla de comisiones: enviar, recibir, retirar, recargar y mantener.</li>
+      <li>Activé la confirmación con huella, cara o PIN en cada pago.</li>
+      <li>Sé cómo bloquear la billetera si pierdo el celular.</li>
+      <li>Anoté el canal de reclamos de la billetera y el de la autoridad de protección al consumidor financiero.</li>
+    </ul>
+
+    <section class="faq">
+      <h2>Preguntas frecuentes</h2>
+      {faq.map((f) => (<><h3>{f.q}</h3><p>{f.a}</p></>))}
+    </section>
+    <Sigue path="/que-es-una-billetera-digital/" />
+  </article>
+</Base>

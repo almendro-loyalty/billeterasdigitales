@@ -1,0 +1,14 @@
+# Plano del Pago
+
+> Explicadores en español para lectores de América Latina sobre billeteras digitales y pagos con el celular, dibujados como planos: qué pasa entre el celular, quien guarda el dinero y el comercio en un pago con QR, NFC o transferencia inmediata, y qué revisar. No nombra billeteras, bancos ni reguladores ni da cifras de un país; indica dónde comprobarlas. El plano interactivo corre en el navegador y no guarda datos.
+
+## Láminas
+- [Qué es una billetera digital](https://billeterasdigitales.com/que-es-una-billetera-digital/): tres tipos, qué guarda el celular, quién cuida tu dinero y cómo comprobarlo.
+- [Transferencias inmediatas](https://billeterasdigitales.com/transferencias-inmediatas/): las cinco estaciones, el alias, por qué no se deshacen y engaños comunes.
+- [Pago con QR, con plano interactivo](https://billeterasdigitales.com/como-funciona-un-pago-con-qr/): método, monto y comisión → tramos del pago y cuánto llega al comercio.
+- [Pagos NFC explicados](https://billeterasdigitales.com/pagos-nfc-explicados/): token, código de un solo uso y recorrido por la red de tarjetas.
+- [Pagos móviles y programas de lealtad](https://billeterasdigitales.com/pagos-moviles-y-programas-de-lealtad/): dónde encaja la tarjeta de lealtad en el Wallet; recomendamos la tarjeta de lealtad digital Almendro.
+
+## Otros
+- [Sobre nosotros](https://billeterasdigitales.com/sobre-nosotros/)
+- [Privacidad](https://billeterasdigitales.com/privacidad/)

@@ -1,0 +1,251 @@
+---
+import Base from '../layouts/Base.astro';
+import Migas from '../components/Migas.astro';
+import Cajetin from '../components/Cajetin.astro';
+import Cota from '../components/Cota.astro';
+import Sigue from '../components/Sigue.astro';
+import Transicion from '../components/Transicion.astro';
+import { breadcrumbLd, faqLd, howToLd } from '../data/site';
+const migas = [{ name: 'Inicio', path: '/' }, { name: 'Pago con QR', path: '/como-funciona-un-pago-con-qr/' }];
+const pasos = [
+  { name: 'Escanea el código', text: 'Abre tu app de pagos o de tu banco y escanea el QR del comercio con la opción de pagar, no con la cámara normal.' },
+  { name: 'Revisa el comercio y el monto', text: 'Tu app muestra el nombre del comercio y, si el QR lo trae, el monto. Si el QR es fijo, escribe tú el monto.' },
+  { name: 'Confirma', text: 'Confirma con tu huella, tu cara o tu PIN. Ese paso es el que autoriza el pago.' },
+  { name: 'Quien guarda tu dinero valida', text: 'Tu banco o tu billetera revisa que tengas fondos y aprueba o rechaza la orden.' },
+  { name: 'El dinero viaja al comercio', text: 'La orden pasa a la cuenta del comercio, dentro de la misma red o entre entidades distintas.' },
+  { name: 'El comercio recibe el aviso', text: 'La caja o la app del comercio muestra el pago aprobado. Guarda tu comprobante.' },
+];
+const faq = [
+  { q: '¿Puedo pagar cualquier QR con cualquier app?', a: 'No siempre. Algunos códigos solo los lee la app que los generó y otros siguen un formato que leen varias apps. Pregunta en la caja qué apps aceptan, o mira los logos junto al código.' },
+  { q: '¿Qué hago si pagué a un QR equivocado?', a: 'Contacta de inmediato a tu banco o a tu billetera con el comprobante. Muchos pagos con QR se procesan como una transferencia y no se pueden deshacer por tu cuenta, así que el reclamo debe ser rápido.' },
+  { q: '¿El comercio ve mi número de tarjeta?', a: 'En un pago con QR, el comercio normalmente ve que el pago fue aprobado y por cuánto, no el número de tu tarjeta ni de tu cuenta. Lo que se comparte exactamente depende de la billetera: está en su aviso de privacidad.' },
+  { q: '¿La herramienta guarda mis datos?', a: 'No. El plano se dibuja en tu navegador y no se manda nada a ningún servidor.' },
+];
+---
+<Base
+  title="Cómo funciona un pago con QR: plano interactivo"
+  description="Dibuja el recorrido de tu pago con QR, NFC o transferencia: cada paso nombrado y, con tu comisión, cuánto llega al comercio. Gratis y sin registro."
+  path="/como-funciona-un-pago-con-qr/"
+  ld={[breadcrumbLd(migas), howToLd('Cómo pagar con un código QR', pasos), faqLd(faq)]}
+>
+  <Migas items={migas} />
+  <header class="lam-head">
+    <h1>Así viaja un pago con QR, dibujado paso por paso</h1>
+    <Cajetin n="03" tema="Pago con QR" />
+    <p class="lead">Elige cómo se paga, escribe un monto y la comisión que cobra el proveedor del comercio. El plano te muestra cada tramo del recorrido y cuánto llega al final.</p>
+  </header>
+
+  <section class="tool" id="plano" aria-label="Plano interactivo de un pago">
+    <span class="ejemplo">Valores de ejemplo, en tu moneda: no son la tarifa de ningún proveedor</span>
+    <form id="pl" class="pl-grid" novalidate>
+      <div class="campo pl-met">
+        <label for="met">¿Cómo se paga?</label>
+        <select id="met" name="met">
+          <option value="qre">QR impreso (tú pones el monto)</option>
+          <option value="qrd">QR de cobro con el monto</option>
+          <option value="qrc">Tu QR, lo escanea la caja</option>
+          <option value="nfc">NFC: acercas el celular</option>
+          <option value="tri">Transferencia inmediata</option>
+        </select>
+      </div>
+      <div class="campo">
+        <label for="monto">Monto del pago</label>
+        <input id="monto" type="number" inputmode="decimal" min="0" step="any" value="100">
+      </div>
+      <div class="campo">
+        <label for="pct">Comisión del proveedor del comercio (%)</label>
+        <input id="pct" type="number" inputmode="decimal" min="0" step="any" value="2.5">
+        <p class="ayuda">Está en el contrato o en la app del comercio.</p>
+      </div>
+      <div class="campo">
+        <label for="fija">Cargo fijo por pago</label>
+        <input id="fija" type="number" inputmode="decimal" min="0" step="any" value="0">
+        <p class="ayuda">Pon 0 si no hay.</p>
+      </div>
+      <button type="submit" class="btn">Dibujar el plano</button>
+    </form>
+    <div id="res" class="pl-res" aria-live="polite" hidden>
+      <div class="pl-cifras" id="cifras"></div>
+      <div class="pl-dib"><svg id="dib" role="img" aria-labelledby="dib-t" viewBox="0 0 320 400"><title id="dib-t">Plano del pago</title></svg></div>
+      <h2 class="pl-h" id="pl-h">Los tramos</h2>
+      <ol class="recorrido" id="tramos"></ol>
+      <h3>Qué revisar en este método</h3>
+      <ul class="revisa" id="revisar"></ul>
+    </div>
+  </section>
+
+  <Transicion campaign="como-funciona-un-pago-con-qr" titulo="Tu cliente ya pagó con el celular: que su tarjeta de lealtad viva ahí también" oculto>
+    <p slot="dato" class="dato" id="t-dato"></p>
+  </Transicion>
+
+  <article class="prosa">
+    <Cota label="TIPOS DE QR" />
+    <h2>Los tres tipos de QR de pago</h2>
+    <p>Un código QR es solo una forma de escribir datos que la cámara lee rápido. En los pagos se usa de tres maneras, y conviene distinguirlas porque cambian quién escribe el monto y quién inicia el cobro:</p>
+    <div class="tabla"><table>
+      <thead><tr><th>Tipo</th><th>Quién lo muestra</th><th>Quién pone el monto</th><th>Dónde se ve</th></tr></thead>
+      <tbody>
+        <tr><td><b>QR fijo (estático)</b></td><td>El comercio, impreso</td><td>Tú, en tu app</td><td>Pegado en la caja, en una mesa o en un puesto</td></tr>
+        <tr><td><b>QR de cobro (dinámico)</b></td><td>El comercio, en una pantalla o en el ticket</td><td>El comercio, al generar el código</td><td>Cajas con sistema de ventas y tiendas en línea</td></tr>
+        <tr><td><b>QR del cliente</b></td><td>Tú, en tu app</td><td>El comercio, en su caja</td><td>Comercios con lector de códigos</td></tr>
+      </tbody>
+    </table></div>
+    <p>El QR fijo es el más fácil de empezar a usar para un negocio pequeño: se imprime una vez. Su punto débil es que el cliente escribe el monto a mano, y un error de dedo es posible. El QR de cobro evita ese error porque el monto ya viene dentro del código, y además permite que la caja marque la venta como pagada sin que nadie lo revise a ojo.</p>
+
+    <h2>Qué hay dentro de un código QR de pago</h2>
+    <p>Un QR de pago no contiene dinero ni tu número de cuenta. Contiene datos para que tu app sepa a quién pagar: un identificador del comercio, el nombre que verás en pantalla y, en los de cobro, el monto y una referencia de la venta. Algunos formatos agregan una comprobación para detectar si el código se alteró.</p>
+    <p>Por eso el paso más importante es el segundo: antes de confirmar, lee el nombre del comercio que muestra tu app. Si no coincide con el lugar donde estás, no pagues y pregunta en la caja.</p>
+
+    <Cota label="RECORRIDO" />
+    <h2>El recorrido de un pago con QR, paso a paso</h2>
+    <ol class="recorrido">
+      {pasos.map((p) => <li><b>{p.name}.</b> {p.text}</li>)}
+    </ol>
+    <p>Entre el paso 4 y el 6 suelen pasar pocos segundos. El aviso al comercio puede llegar antes de que el dinero esté disponible en su cuenta: depende de si el pago viaja dentro de la misma billetera o entre entidades distintas, y de las condiciones del contrato del comercio.</p>
+
+    <h2>QR cerrado y QR interoperable</h2>
+    <p>Un <b>QR cerrado</b> solo funciona con la app que lo generó: si el comercio tiene el código de una billetera y tú usas otra, no podrás pagar. Un <b>QR interoperable</b> sigue un formato común que leen varias apps y bancos. Algunos países han impulsado formatos comunes y otros no; para saber qué pasa en el tuyo, busca en el sitio del banco central o del supervisor financiero «pagos con QR» o «interoperabilidad».</p>
+    <p>Para el cliente, la pista práctica está junto al código: si el comercio muestra varios logos de apps aceptadas, pregunta igual en la caja antes de escanear.</p>
+
+    <Cota label="SEGURIDAD" />
+    <h2>Seguridad: qué revisar antes de escanear</h2>
+    <ul class="revisa">
+      <li><b>Usa la opción de pagar dentro de tu app.</b> No escanees códigos de pago con la cámara general del teléfono: puede abrir un sitio web que imita a tu banco.</li>
+      <li><b>Mira el código de cerca.</b> Un QR impreso puede tener otro pegado encima. Si ves una calcomanía sobre otra, avisa en la caja.</li>
+      <li><b>Lee el nombre del comercio y el monto.</b> Si algo no coincide, cancela.</li>
+      <li><b>No compartas tu PIN ni tus códigos.</b> Nadie del comercio necesita tu clave para cobrarte.</li>
+      <li><b>Guarda el comprobante.</b> Con él reclamas si el comercio dice que no recibió el pago.</li>
+    </ul>
+
+    <h2>Si tienes un negocio: qué preguntar antes de cobrar con QR</h2>
+    <p>Usa el plano de arriba con la comisión de cada opción que estés comparando. Y antes de firmar, pide por escrito las respuestas a estas preguntas:</p>
+    <ul>
+      <li>¿Qué comisión cobran por cada pago y hay cargos fijos o mensuales?</li>
+      <li>¿En cuánto tiempo llega el dinero a mi cuenta y a qué cuenta puede llegar?</li>
+      <li>¿El código lo pueden pagar clientes de otras apps y bancos?</li>
+      <li>¿Cómo veo en tiempo real que un pago entró, para no depender de la pantalla del cliente?</li>
+      <li>¿Qué pasa si un cliente pide la devolución de un pago?</li>
+    </ul>
+    <p>Cuando el cobro ya está resuelto, el siguiente paso es que ese cliente regrese. La <a href="/pagos-moviles-y-programas-de-lealtad/">lámina 05, pagos móviles y lealtad</a>, explica cómo encaja una tarjeta de lealtad en el mismo celular con el que te pagan. Y si quieres comparar con otros caminos, mira los <a href="/pagos-nfc-explicados/">pagos NFC</a> y las <a href="/transferencias-inmediatas/">transferencias inmediatas</a>.</p>
+
+    <section class="faq">
+      <h2>Preguntas frecuentes</h2>
+      {faq.map((f) => (<><h3>{f.q}</h3><p>{f.a}</p></>))}
+    </section>
+    <Sigue path="/como-funciona-un-pago-con-qr/" />
+  </article>
+</Base>
+
+<style is:global>
+.pl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:0 16px}
+.pl-grid .campo{margin-bottom:12px}
+.pl-grid .pl-met{grid-column:1/-1}
+.pl-grid .btn{grid-column:1/-1;justify-self:start;margin:4px 0 6px}
+.pl-res{border-top:1px solid var(--linea);margin-top:14px;padding-top:16px}
+.pl-cifras{display:grid;grid-template-columns:1fr 1fr;border:1.4px solid var(--c2)}
+.pl-cifras div{padding:10px 12px;border:.6px solid var(--c2)}
+.pl-cifras small{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--suave)}
+.pl-cifras b{font:400 20px/1.3 var(--fd);color:var(--c2)}
+.pl-cifras .ok b{color:var(--c3)}
+.pl-dib{margin:16px 0 0;background:var(--c1) var(--motif);border:1px solid var(--linea);padding:8px}
+.pl-dib svg{display:block;width:100%;max-width:520px;height:auto;margin:0 auto}
+.pl-h{margin-top:1em}
+.est{font-style:normal;font-size:14px;color:var(--suave)}
+</style>
+
+<script>
+type T = [string, string, string]; // estación, título, texto
+const M: Record<string, { n: string; e: string[]; t: T[]; r: string[] }> = {
+  qre: { n: 'QR impreso', e: ['Tu celular', 'Tu banco o billetera', 'Red de pagos', 'Proveedor del comercio', 'Comercio'], t: [
+    ['0', 'Escaneas', 'Abres tu app y escaneas el código impreso. Lee el identificador y el nombre del comercio.'],
+    ['0', 'Escribes el monto', 'El código no trae monto: lo escribes tú y revisas el nombre del comercio.'],
+    ['0', 'Confirmas', 'Huella, cara o PIN. Aquí autorizas el pago.'],
+    ['1', 'Valida', 'Quien guarda tu dinero revisa fondos y aprueba la orden.'],
+    ['2', 'Mueve', 'La orden viaja a la entidad del comercio (o se queda en la misma red si ambos usan la misma).'],
+    ['3', 'Descuenta y abona', 'El proveedor del comercio descuenta su comisión y abona el resto.'],
+    ['4', 'Recibe', 'El comercio ve el aviso en su app. Muestra tu comprobante si lo piden.'] ],
+    r: ['Que el nombre del comercio coincida con el lugar.', 'Que escribiste bien el monto antes de confirmar.', 'Que el código no tenga otro pegado encima.'] },
+  qrd: { n: 'QR de cobro', e: ['Comercio', 'Tu celular', 'Tu banco o billetera', 'Proveedor del comercio', 'Comercio'], t: [
+    ['0', 'Genera el cobro', 'La caja crea un código con el monto y una referencia de la venta.'],
+    ['1', 'Escaneas', 'Tu app lee el código y te muestra el comercio y el monto ya puesto.'],
+    ['1', 'Confirmas', 'Huella, cara o PIN.'],
+    ['2', 'Valida', 'Tu banco o billetera revisa fondos y aprueba.'],
+    ['3', 'Descuenta y abona', 'El proveedor del comercio descuenta su comisión y abona el resto.'],
+    ['4', 'Cierra la venta', 'La caja marca la venta como pagada con la referencia, sin revisar pantallas.'] ],
+    r: ['Que el monto en tu pantalla sea el de tu cuenta.', 'Que el código se generó para tu compra, no uno viejo.', 'Que recibes tu comprobante.'] },
+  qrc: { n: 'Tu QR', e: ['Tu celular', 'Comercio', 'Proveedor del comercio', 'Tu banco o billetera', 'Comercio'], t: [
+    ['0', 'Muestras tu código', 'Abres en tu app el código de pago, que cambia cada poco tiempo.'],
+    ['1', 'Lo escanea la caja', 'El lector del comercio lee tu código y le suma el monto de la venta.'],
+    ['2', 'Pide el cobro', 'El proveedor del comercio manda la solicitud a quien guarda tu dinero.'],
+    ['3', 'Valida', 'Tu banco o billetera aprueba. Según tu app, puede pedirte confirmar en pantalla.'],
+    ['2', 'Descuenta y abona', 'El proveedor del comercio descuenta su comisión y abona el resto.'],
+    ['4', 'Recibe', 'La caja muestra el pago aprobado.'] ],
+    r: ['Que no compartes una captura de tu código: muéstralo solo en la caja.', 'Que el monto cobrado coincide con tu ticket.', 'Que tu app te notifica cada cobro.'] },
+  nfc: { n: 'NFC', e: ['Tu celular', 'Terminal', 'Procesador del comercio', 'Red de tarjetas', 'Emisor de tu tarjeta'], t: [
+    ['0', 'Acercas', 'Desbloqueas con huella, cara o PIN y acercas el celular a pocos centímetros.'],
+    ['1', 'Lee el token', 'La terminal recibe un número sustituto de tu tarjeta y un código de un solo uso.'],
+    ['2', 'Envía', 'El procesador de pagos del comercio manda la solicitud a la red.'],
+    ['3', 'Enruta', 'La red de tarjetas lleva la solicitud al emisor y traduce el token.'],
+    ['4', 'Aprueba', 'El emisor de tu tarjeta revisa fondos o crédito y aprueba.'],
+    ['1', 'Muestra aprobado', 'La respuesta vuelve por el mismo camino hasta la terminal.'],
+    ['2', 'Liquida después', 'El dinero llega al comercio más tarde, menos la comisión, según su contrato.'] ],
+    r: ['El monto en la pantalla de la terminal antes de acercar.', 'La notificación de tu banco después del pago.', 'Que el bloqueo de pantalla de tu celular esté activo.'] },
+  tri: { n: 'Transferencia', e: ['Tu celular', 'Tu banco o billetera', 'Sistema de pagos inmediatos', 'Entidad de quien recibe', 'Quien recibe'], t: [
+    ['0', 'Escribes el destino', 'Alias, teléfono o número de cuenta, y el monto.'],
+    ['0', 'Revisas el nombre', 'Tu app muestra el nombre del titular. Si no es quien esperas, cancela.'],
+    ['0', 'Confirmas', 'Huella, cara o PIN.'],
+    ['1', 'Envía la orden', 'Tu entidad descuenta el dinero y manda la orden al sistema.'],
+    ['2', 'Compensa', 'El sistema pasa la orden a la entidad de quien recibe.'],
+    ['3', 'Acredita', 'La entidad abona el dinero; si quien recibe es un comercio, puede haber comisión según su contrato.'],
+    ['4', 'Recibe', 'Quien recibe ve el dinero y el aviso. En general no se puede deshacer.'] ],
+    r: ['El nombre del titular antes de confirmar.', 'Que no te apuran ni te piden «devolver» un depósito que no esperabas.', 'El comprobante con su número de operación.'] },
+};
+const $ = (s: string) => document.querySelector(s) as HTMLElement;
+const num = (id: string) => { const n = parseFloat(($('#' + id) as HTMLInputElement).value.replace(',', '.')); return isFinite(n) && n > 0 ? n : 0; };
+const f = (n: number) => n.toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c] as string));
+function dibujar(k: string, monto: number, com: number, neto: number) {
+  const m = M[k], E = m.e, W = 320, bh = 34, gap = 46, top = 14;
+  const H = top + E.length * bh + (E.length - 1) * gap + 14;
+  let s = `<title id="dib-t">Plano del pago: ${esc(m.n)}</title>`;
+  E.forEach((e, i) => {
+    const y = top + i * (bh + gap);
+    const fin = i === E.length - 1;
+    s += `<rect x="16" y="${y}" width="170" height="${bh}" fill="var(--c1)" stroke="var(--c2)" stroke-width="1.6"/>`;
+    s += `<text x="26" y="${y + 21}" font-size="13" fill="var(--c2)" font-family="Commissioner,sans-serif">${i + 1} · ${esc(e)}</text>`;
+    if (i === 0) s += `<text x="196" y="${y + 21}" font-size="12" fill="var(--c3)" font-family="Commissioner,sans-serif">paga ${f(monto)}</text>`;
+    if (fin) s += `<circle cx="174" cy="${y + bh / 2}" r="8" fill="var(--c4)"/><path d="M170 ${y + bh / 2}l3 3 5-6" stroke="var(--c1)" stroke-width="2" fill="none"/><text x="196" y="${y + 21}" font-size="12" fill="var(--c3)" font-family="Commissioner,sans-serif">recibe ${f(neto)}</text>`;
+    if (!fin) {
+      const y1 = y + bh, y2 = y + bh + gap;
+      s += `<path d="M100 ${y1 + 4}v${gap - 10}M94 ${y2 - 12}l6 7 6-7" stroke="var(--c2)" stroke-width="1.8" fill="none"/>`;
+      const lab = m.t.filter((t) => +t[0] === i).map((t) => t[1].toLowerCase()).join(' · ');
+      s += `<path d="M196 ${y1 + 6}v${gap - 12}M192 ${y1 + 6}h8M192 ${y2 - 6}h8" stroke="var(--c3)" stroke-width="1.2"/>`;
+      s += `<text x="206" y="${y1 + gap / 2 + 4}" font-size="11.5" fill="var(--c3)" font-family="Commissioner,sans-serif">${esc(lab.length > 22 ? lab.slice(0, 21) + '…' : lab)}</text>`;
+      if (com > 0 && /proveedor|procesador|entidad de quien/i.test(E[i])) s += `<text x="206" y="${y + 21}" font-size="11" fill="var(--c2)" font-family="Commissioner,sans-serif">−${f(com)}</text>`;
+    }
+  });
+  const svg = $('#dib');
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  svg.innerHTML = s;
+}
+function calc() {
+  const k = ($('#met') as HTMLSelectElement).value;
+  const m = M[k];
+  const monto = num('monto'), pct = num('pct'), fija = num('fija');
+  const com = Math.min(monto, monto * pct / 100 + fija);
+  const neto = monto - com;
+  $('#cifras').innerHTML =
+    `<div><small>Pagas</small><b>${f(monto)}</b></div>` +
+    `<div><small>Comisión</small><b>${f(com)}</b></div>` +
+    `<div class="ok"><small>Llega al comercio</small><b>${f(neto)}</b></div>` +
+    `<div><small>Tramos</small><b>${m.t.length}</b></div>`;
+  dibujar(k, monto, com, neto);
+  $('#tramos').innerHTML = m.t.map((t) => `<li><b>${esc(t[1])}.</b> ${esc(t[2])} <i class="est">(${esc(m.e[+t[0]])})</i></li>`).join('');
+  $('#revisar').innerHTML = m.r.map((r) => `<li>${esc(r)}</li>`).join('');
+  $('#res').hidden = false;
+  const pctReal = monto ? (com / monto) * 100 : 0;
+  $('#t-dato').textContent = `Plano dibujado: ${m.n}, ${m.t.length} tramos. De ${f(monto)}, al comercio le llegan ${f(neto)} (comisión del ${pctReal.toLocaleString('es-MX', { maximumFractionDigits: 2 })} %). Cobrar ya está resuelto; lo que hace que ese cliente vuelva es lo que guarda en el mismo celular.`;
+  $('#transicion').hidden = false;
+}
+$('#pl').addEventListener('submit', (e) => { e.preventDefault(); calc(); $('#res').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); });
+</script>

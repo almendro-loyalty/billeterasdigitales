@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import Migas from '../components/Migas.astro';
+import { DOMINIO, breadcrumbLd } from '../data/site';
+const migas = [{ name: 'Inicio', path: '/' }, { name: 'Sobre nosotros', path: '/sobre-nosotros/' }];
+---
+<Base title="Sobre nosotros · Plano del Pago" description="Quiénes hacemos Plano del Pago, cómo escribimos las láminas sobre billeteras digitales y pagos con el celular, y cómo contactarnos." path="/sobre-nosotros/" ld={[breadcrumbLd(migas)]}>
+  <Migas items={migas} />
+  <article class="prosa">
+    <h1>Quiénes somos</h1>
+    <p>Plano del Pago es un sitio de explicadores sobre billeteras digitales y pagos con el celular para lectores de América Latina. Lo escribe el Equipo editorial.</p>
+    <p class="propiedad"></p>
+    <h2>Cómo trabajamos</h2>
+    <ul>
+      <li>Explicamos cómo funcionan los pagos, como si fueran planos: piezas, flechas y tramos.</li>
+      <li>No nombramos billeteras, bancos ni reguladores, y no damos cifras ni reglas de un país: cambian seguido. Te decimos dónde comprobarlas.</li>
+      <li>No cobramos a ninguna billetera por aparecer. Cuando recomendamos un producto, lo decimos con claridad.</li>
+      <li>Las herramientas corren en tu navegador y no guardan tus datos.</li>
+    </ul>
+    <h2>Por dónde empezar</h2>
+    <p>Lee <a href="/que-es-una-billetera-digital/">qué es una billetera digital</a>, dibuja tu pago en el <a href="/como-funciona-un-pago-con-qr/">plano interactivo</a> o revisa las <a href="/transferencias-inmediatas/">transferencias inmediatas</a>.</p>
+    <h2>Contacto</h2>
+    <p>Escríbenos a <a href={`mailto:hola@${DOMINIO}`}>hola@{DOMINIO}</a> si encuentras un error o quieres sugerir una lámina.</p>
+  </article>
+</Base>

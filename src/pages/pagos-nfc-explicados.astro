@@ -1,0 +1,89 @@
+---
+import Base from '../layouts/Base.astro';
+import Migas from '../components/Migas.astro';
+import Cajetin from '../components/Cajetin.astro';
+import Cota from '../components/Cota.astro';
+import Sigue from '../components/Sigue.astro';
+import { breadcrumbLd, faqLd, howToLd } from '../data/site';
+const migas = [{ name: 'Inicio', path: '/' }, { name: 'Pagos NFC', path: '/pagos-nfc-explicados/' }];
+const pasos = [
+  { name: 'Agrega tu tarjeta', text: 'En la billetera de tu teléfono o en la app de tu banco, agrega la tarjeta. Tu banco la verifica y se genera un número sustituto para ese celular.' },
+  { name: 'Revisa el monto en la terminal', text: 'Antes de acercar el celular, mira el monto que marca la terminal del comercio.' },
+  { name: 'Desbloquea y acerca', text: 'Confirma con huella, cara o PIN y acerca la parte de atrás del celular a la terminal, a pocos centímetros.' },
+  { name: 'Espera la confirmación', text: 'La terminal y tu celular muestran el pago aprobado en uno o dos segundos.' },
+  { name: 'Revisa la notificación', text: 'Comprueba en tu banco o billetera que el cargo coincide con tu compra.' },
+];
+const faq = [
+  { q: '¿Alguien puede cobrarme acercando una terminal a mi bolsillo?', a: 'Es muy difícil: el alcance es de pocos centímetros y la mayoría de las billeteras en el celular exigen desbloquear o confirmar con huella, cara o PIN antes de pagar. Mantén activo el bloqueo de pantalla.' },
+  { q: '¿Mi celular tiene NFC?', a: 'La mayoría de los celulares recientes de gama media y alta lo tienen. Búscalo en los ajustes del teléfono escribiendo «NFC» o «pagos sin contacto».' },
+  { q: '¿El comercio necesita algo especial?', a: 'Una terminal que acepte pagos sin contacto. Suele llevar el símbolo de ondas, el mismo que usan las tarjetas con chip sin contacto.' },
+];
+---
+<Base
+  title="Pagos NFC explicados: qué viaja al acercar el celular"
+  description="Pagos NFC explicados en un plano: qué pasa al acercar el celular a la terminal, qué es el token, por qué tu número de tarjeta no viaja y qué revisar."
+  path="/pagos-nfc-explicados/"
+  ld={[breadcrumbLd(migas), howToLd('Cómo pagar con NFC desde el celular', pasos), faqLd(faq)]}
+>
+  <Migas items={migas} />
+  <header class="lam-head">
+    <h1>Pagar acercando el celular: el plano de un pago NFC</h1>
+    <Cajetin n="04" tema="Pagos NFC" />
+    <p class="lead">Acercas el teléfono, suena un tono y listo. Esta lámina muestra qué viaja por el aire en ese segundo, quién aprueba el pago y por qué tu número de tarjeta se queda en casa.</p>
+  </header>
+
+  <article class="prosa">
+    <h2>Qué es NFC</h2>
+    <p><b>NFC</b> significa comunicación de campo cercano. Es una tecnología de radio de muy corto alcance: funciona a pocos centímetros. El celular y la terminal intercambian unos cuantos mensajes y se desconectan. Es la misma idea que usan las tarjetas con chip sin contacto; el celular solo se comporta como una de ellas.</p>
+    <p>Para pagar, el celular necesita tres cosas: el chip NFC, una billetera con una tarjeta agregada y una forma de confirmar que eres tú (huella, cara o PIN).</p>
+
+    <Cota label="RECORRIDO" />
+    <h2>El recorrido de un pago NFC</h2>
+    <svg class="lam-svg" viewBox="0 0 320 140" role="img" aria-labelledby="nfc-t"><title id="nfc-t">Recorrido NFC: celular, terminal, procesador del comercio, red de tarjetas y emisor; la respuesta vuelve por el mismo camino.</title>
+      <g fill="none" stroke="var(--c2)" stroke-width="1.5"><rect x="6" y="36" width="30" height="50" rx="6"/><rect x="62" y="44" width="44" height="34"/><rect x="132" y="44" width="50" height="34"/><rect x="208" y="44" width="44" height="34"/><rect x="276" y="44" width="38" height="34"/>
+      <path d="M40 54c4 4 4 10 0 14M46 50c6 6 6 16 0 22" stroke="var(--c3)"/>
+      <path d="M106 56h24M182 56h24M252 56h22" stroke-width="1.8"/><path d="M125 52l5 4-5 4M201 52l5 4-5 4M269 52l5 4-5 4"/>
+      <path d="M274 70h-22M206 70h-24M130 70h-24" stroke="var(--c4)" stroke-dasharray="3 2"/>
+      <path d="M6 112h308M6 108v8M314 108v8" stroke="var(--c3)"/></g>
+      <g font-size="9" fill="var(--c2)" font-family="Commissioner,sans-serif" text-anchor="middle"><text x="21" y="28">celular</text><text x="84" y="36">terminal</text><text x="157" y="36">procesador</text><text x="230" y="36">red</text><text x="295" y="36">emisor</text></g>
+      <text x="160" y="132" font-size="10" fill="var(--c3)" font-family="Commissioner,sans-serif" text-anchor="middle">ida: solicitud · vuelta (verde): aprobado</text></svg>
+    <ol class="recorrido">
+      <li><b>Celular → terminal.</b> Al acercarlo, el celular entrega el token de tu tarjeta y un código calculado solo para ese pago.</li>
+      <li><b>Terminal → procesador del comercio.</b> La terminal arma la solicitud con el monto y la manda a la empresa que procesa los pagos con tarjeta de ese negocio.</li>
+      <li><b>Procesador → red de tarjetas.</b> La red identifica qué banco emitió la tarjeta y le pasa la solicitud. En este tramo el token se traduce a tu tarjeta real, fuera del alcance del comercio.</li>
+      <li><b>Red → emisor.</b> Tu banco revisa saldo o crédito, el código de un solo uso y sus reglas de fraude. Aprueba o rechaza.</li>
+      <li><b>De vuelta.</b> La respuesta recorre el camino al revés y la terminal muestra «aprobado». Todo en uno o dos segundos.</li>
+      <li><b>Después.</b> El dinero llega a la cuenta del comercio más tarde, menos la comisión de su contrato. El aviso es inmediato; el dinero, no.</li>
+    </ol>
+
+    <h2>El token: por qué tu número de tarjeta no viaja</h2>
+    <p>Cuando agregas una tarjeta, tu banco autoriza un número sustituto ligado a ese celular. El comercio solo ve ese sustituto. Si su sistema sufriera una filtración, lo que se lleva el intruso no sirve como tu tarjeta en otro lado. Si cambias de teléfono o lo pierdes, se elimina ese token y tu tarjeta física sigue funcionando.</p>
+    <div class="nota-plano"><b>Nota de plano</b><p>Por eso, en el ticket o en la app del comercio a veces aparecen últimos dígitos distintos a los de tu tarjeta: son los del token. No es un error.</p></div>
+
+    <Cota label="SEGURIDAD" />
+    <h2>Qué revisar al pagar con NFC</h2>
+    <ul class="revisa">
+      <li><b>El monto en la terminal</b> antes de acercar el celular.</li>
+      <li><b>El bloqueo de pantalla</b> activado, con huella, cara o PIN.</li>
+      <li><b>La notificación</b> de tu banco después de cada pago; si no recibes avisos, actívalos.</li>
+      <li><b>Qué hacer si pierdes el celular:</b> desde otro dispositivo o llamando al banco puedes borrar la billetera o suspender el token.</li>
+    </ul>
+
+    <h2>NFC frente a QR y transferencia</h2>
+    <p>NFC viaja por la red de tarjetas, así que tiene las reglas de tu tarjeta: si un cargo no lo reconoces, reclamas al emisor como con la tarjeta física. Un pago con QR o una <a href="/transferencias-inmediatas/">transferencia inmediata</a> viaja de cuenta a cuenta y, en general, se reclama distinto. Si quieres ver los tramos uno junto al otro, elige «NFC» en el <a href="/como-funciona-un-pago-con-qr/">plano interactivo</a> y luego compara con «QR».</p>
+    <p>Para un comercio, aceptar NFC requiere una terminal y el contrato con un procesador; aceptar QR puede empezar con un código impreso. Pregunta en ambos casos la comisión por pago y en cuánto tiempo llega el dinero.</p>
+
+    <Cota label="PASO A PASO" />
+    <h2>Cómo pagar con NFC, paso a paso</h2>
+    <ol class="recorrido">
+      {pasos.map((p) => <li><b>{p.name}.</b> {p.text}</li>)}
+    </ol>
+    <p>La misma billetera del teléfono que guarda tus tarjetas puede guardar también boletos y tarjetas de lealtad de los negocios donde compras. Lo explicamos en <a href="/pagos-moviles-y-programas-de-lealtad/">pagos móviles y programas de lealtad</a>. Si quieres el panorama completo, vuelve a <a href="/que-es-una-billetera-digital/">qué es una billetera digital</a>.</p>
+
+    <section class="faq">
+      <h2>Preguntas frecuentes</h2>
+      {faq.map((f) => (<><h3>{f.q}</h3><p>{f.a}</p></>))}
+    </section>
+    <Sigue path="/pagos-nfc-explicados/" />
+  </article>
+</Base>

@@ -1,0 +1,111 @@
+---
+import Base from '../layouts/Base.astro';
+import Migas from '../components/Migas.astro';
+import Cajetin from '../components/Cajetin.astro';
+import Cota from '../components/Cota.astro';
+import Sigue from '../components/Sigue.astro';
+import { breadcrumbLd, faqLd, howToLd } from '../data/site';
+const migas = [{ name: 'Inicio', path: '/' }, { name: 'Transferencias inmediatas', path: '/transferencias-inmediatas/' }];
+const pasos = [
+  { name: 'Elige el destino', text: 'Escribe el alias, el número de teléfono o el número de cuenta de quien recibe, o elige un contacto guardado.' },
+  { name: 'Escribe el monto y el concepto', text: 'El concepto te ayuda a identificar el pago después y le dice a quien recibe por qué le llega.' },
+  { name: 'Lee el nombre del titular', text: 'Tu app muestra el nombre de la persona o empresa dueña de esa cuenta. Si no es quien esperas, cancela.' },
+  { name: 'Confirma', text: 'Confirma con tu huella, tu cara, tu PIN o el código que te pida tu banco.' },
+  { name: 'Guarda el comprobante', text: 'Descarga o anota el número de operación. Es lo que te piden si hay un reclamo.' },
+];
+const faq = [
+  { q: '¿Una transferencia inmediata se puede cancelar?', a: 'En general no: una vez confirmada, el dinero sale de tu cuenta y llega a la otra en segundos. Si te equivocaste, contacta a tu banco de inmediato con el comprobante; podrá pedir la devolución a la otra entidad, pero depende de quien recibió.' },
+  { q: '¿Funciona de noche y en fin de semana?', a: 'Muchos sistemas de pagos inmediatos funcionan todos los días a toda hora, pero no todos ni para todos los montos. Revisa el horario y los límites en la app o en el sitio de tu banco.' },
+  { q: '¿Cuánto cuesta enviar una transferencia inmediata?', a: 'Depende de tu banco o billetera y de tu país. Busca la tabla de comisiones de tu cuenta; si no la encuentras, pregunta por escrito si hay cargo por enviar, por recibir o por superar cierto número de envíos.' },
+  { q: '¿Qué es un alias?', a: 'Es un dato fácil de recordar, como un número de teléfono, un correo o una palabra, que el sistema asocia a una cuenta. Así no tienes que dictar ni copiar el número de cuenta completo.' },
+];
+---
+<Base
+  title="Transferencias inmediatas: cómo llega el dinero en segundos"
+  description="Cómo funcionan las transferencias inmediatas: quién mueve el dinero, qué es un alias, por qué no se pueden deshacer y qué revisar antes de enviar."
+  path="/transferencias-inmediatas/"
+  ld={[breadcrumbLd(migas), howToLd('Cómo enviar una transferencia inmediata', pasos), faqLd(faq)]}
+>
+  <Migas items={migas} />
+  <header class="lam-head">
+    <h1>Transferencias inmediatas: el plano de un envío en segundos</h1>
+    <Cajetin n="02" tema="Transferencias" />
+    <p class="lead">Escribes un número de teléfono, confirmas y el dinero aparece en otra cuenta antes de que guardes el celular. Esta lámina dibuja qué pasa en esos segundos, por qué casi nunca se puede deshacer y qué revisar antes de tocar «enviar».</p>
+  </header>
+
+  <article class="prosa">
+    <h2>Qué es una transferencia inmediata</h2>
+    <p>Una <b>transferencia inmediata</b> mueve dinero de una cuenta a otra en segundos, incluso entre bancos o billeteras distintas. Antes, una transferencia entre entidades podía tardar horas o días porque las órdenes se juntaban y se procesaban por lotes. Un sistema de pagos inmediatos procesa cada orden en el momento, una por una.</p>
+    <p>Estos sistemas los operan, según el país, el banco central, una empresa de los propios bancos o ambos. Lo que tienen en común es el diseño: un punto central que recibe la orden de la entidad que envía, la pasa a la entidad que recibe y confirma a las dos que el dinero cambió de lugar.</p>
+
+    <Cota label="ESTACIONES" />
+    <h2>Las cinco estaciones de una transferencia</h2>
+    <svg class="lam-svg" viewBox="0 0 320 150" role="img" aria-labelledby="tr-t"><title id="tr-t">Recorrido: tu celular, tu entidad, el sistema de pagos inmediatos, la entidad de quien recibe y quien recibe.</title>
+      <g fill="none" stroke="var(--c2)" stroke-width="1.5"><rect x="6" y="40" width="44" height="40"/><rect x="70" y="40" width="44" height="40"/><rect x="134" y="34" width="52" height="52"/><rect x="206" y="40" width="44" height="40"/><rect x="270" y="40" width="44" height="40"/>
+      <path d="M50 60h18M114 60h18M186 60h18M250 60h18" stroke-width="1.8"/><path d="M63 56l5 4-5 4M127 56l5 4-5 4M199 56l5 4-5 4M263 56l5 4-5 4"/>
+      <path d="M6 110h308M6 106v8M314 106v8" stroke="var(--c3)"/></g>
+      <g font-size="9" fill="var(--c2)" font-family="Commissioner,sans-serif" text-anchor="middle"><text x="28" y="30">① tú</text><text x="92" y="30">② tu entidad</text><text x="160" y="26">③ sistema</text><text x="228" y="30">④ su entidad</text><text x="292" y="30">⑤ recibe</text></g>
+      <text x="160" y="130" font-size="10" fill="var(--c3)" font-family="Commissioner,sans-serif" text-anchor="middle">segundos, de punta a punta</text>
+      <circle cx="292" cy="60" r="7" fill="var(--c4)"/><path d="M288 60l3 3 5-6" stroke="var(--c1)" stroke-width="2" fill="none"/></svg>
+    <ol class="recorrido">
+      <li><b>Tú.</b> En la app de tu banco o de tu billetera escribes el destino y el monto, y confirmas.</li>
+      <li><b>Tu entidad.</b> Revisa que tengas saldo, aplica sus controles (límites, alertas de fraude) y descuenta el dinero.</li>
+      <li><b>El sistema de pagos inmediatos.</b> Recibe la orden, la valida y la entrega a la entidad de destino. Al final del día, o en tiempo real según el sistema, las entidades ajustan cuentas entre ellas.</li>
+      <li><b>La entidad de quien recibe.</b> Acepta la orden y abona el dinero en la cuenta.</li>
+      <li><b>Quien recibe.</b> Ve el dinero disponible y, normalmente, una notificación con tu nombre y el concepto.</li>
+    </ol>
+
+    <h2>El alias: por qué ya no dictas números de cuenta</h2>
+    <p>Para enviar dinero antes necesitabas un número de cuenta largo. Muchos sistemas permiten registrar un <b>alias</b>: tu número de teléfono, tu correo, tu documento o una palabra elegida. El sistema guarda una especie de directorio que traduce ese alias a la cuenta correcta.</p>
+    <p>Esa comodidad tiene una consecuencia: cuando escribes un alias, tu app te muestra el <b>nombre del titular</b> antes de confirmar. Ese nombre es tu única comprobación de que el dinero va a quien crees. Léelo siempre, aunque tengas prisa.</p>
+    <div class="nota-plano"><b>Nota de plano</b><p>Si tienes un negocio y cobras por transferencia, registra un alias fácil y ponlo a la vista junto con el nombre del titular que verá tu cliente. Así reduces errores y preguntas en la caja.</p></div>
+
+    <Cota label="IRREVERSIBLE" />
+    <h2>Por qué casi nunca se puede deshacer</h2>
+    <p>En un pago con tarjeta existe la figura del contracargo: el emisor puede revertir un cargo que no reconoces. En una transferencia inmediata la lógica es otra: <b>tú das la orden</b>, con tu clave, y el dinero llega en firme a otra cuenta. Por eso, en general, ni tu banco ni el sistema pueden sacar el dinero de la cuenta de destino sin que esa persona o su entidad acepten.</p>
+    <p>Qué hacer si te equivocas:</p>
+    <ul>
+      <li>Llama de inmediato a tu banco o billetera con el número de operación. Cuanto antes, mejor.</li>
+      <li>Si conoces a quien recibió por error, pídele que te devuelva el dinero con otra transferencia.</li>
+      <li>Si fue un engaño, denúncialo también ante la autoridad que corresponda en tu país y conserva todas las capturas.</li>
+    </ul>
+
+    <h2>Los engaños más comunes y cómo frenarlos</h2>
+    <p>Como el dinero llega en segundos y no vuelve, las transferencias son el blanco favorito de los engaños. No dependen de una falla técnica: dependen de que tú confirmes. Tres patrones que se repiten en todos lados:</p>
+    <ul class="revisa">
+      <li><b>«Te deposité de más, devuélveme».</b> Alguien dice que te envió dinero por error. Antes de devolver nada, revisa en tu app que el depósito exista de verdad, no en una captura que te mandaron.</li>
+      <li><b>«Soy de tu banco».</b> Nadie del banco te pide claves, códigos que llegan por mensaje ni que transfieras a una «cuenta segura». Cuelga y llama tú al número oficial.</li>
+      <li><b>Comprobantes falsos.</b> Si vendes algo, no entregues hasta ver el dinero en tu propia cuenta. Una imagen de comprobante se puede fabricar.</li>
+    </ul>
+
+    <Cota label="PASO A PASO" />
+    <h2>Cómo enviar una transferencia inmediata sin errores</h2>
+    <ol class="recorrido">
+      {pasos.map((p) => <li><b>{p.name}.</b> {p.text}</li>)}
+    </ol>
+
+    <h2>Transferencia, QR o tarjeta: cuándo conviene cada una</h2>
+    <div class="tabla"><table>
+      <thead><tr><th>Situación</th><th>Qué suele convenir</th><th>Por qué</th></tr></thead>
+      <tbody>
+        <tr><td>Enviar dinero a un familiar o amigo</td><td>Transferencia inmediata</td><td>Llega en segundos y no necesitas terminal.</td></tr>
+        <tr><td>Pagar en una tienda con terminal</td><td>NFC (acercar el celular)</td><td>Tienes las protecciones de tu tarjeta. Ver <a href="/pagos-nfc-explicados/">pagos NFC</a>.</td></tr>
+        <tr><td>Pagar en un puesto o negocio pequeño</td><td>QR</td><td>El comercio solo necesita un código impreso. Ver <a href="/como-funciona-un-pago-con-qr/">pago con QR</a>.</td></tr>
+        <tr><td>Comprar a un vendedor que no conoces</td><td>Un medio con protección al comprador</td><td>Si algo sale mal, una transferencia es difícil de recuperar.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>Para negocios: cobrar por transferencia</h2>
+    <p>Cobrar por transferencia puede costarte menos que una terminal, pero tiene su trabajo: tienes que comprobar cada pago en tu app antes de entregar, y conciliar los conceptos al final del día. Pregúntale a tu banco si hay comisión por recibir transferencias en una cuenta de negocio, si tienen límites de monto o de número de operaciones y si ofrecen avisos al momento para no depender de la pantalla del cliente. Para comparar cuánto te llega con otras opciones, usa el <a href="/como-funciona-un-pago-con-qr/">plano interactivo</a> con la comisión de cada una.</p>
+    <p>Y cuando el cobro ya es rápido, el siguiente paso es que ese cliente regrese: lo vemos en <a href="/pagos-moviles-y-programas-de-lealtad/">pagos móviles y programas de lealtad</a>.</p>
+
+    <h2>Dónde comprobar las reglas de tu país</h2>
+    <p>Horarios, montos máximos, comisiones y qué hacer ante un error cambian entre países y entre entidades. Las fuentes que conviene revisar son: el sitio del banco central (casi todos tienen una sección de sistemas de pago), el de tu banco o billetera y el de la autoridad de protección al consumidor financiero. Entra escribiendo tú la dirección, no desde enlaces que te mandaron por mensaje.</p>
+
+    <section class="faq">
+      <h2>Preguntas frecuentes</h2>
+      {faq.map((f) => (<><h3>{f.q}</h3><p>{f.a}</p></>))}
+    </section>
+    <Sigue path="/transferencias-inmediatas/" />
+  </article>
+</Base>

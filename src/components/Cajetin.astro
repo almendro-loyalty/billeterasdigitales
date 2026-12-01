@@ -1,0 +1,8 @@
+---
+// Firma de la marca: cajetín de plano en la esquina de cada guía.
+interface Props { n: string; tema: string }
+const { n, tema } = Astro.props;
+---
+<div class="cajetin" aria-label={`Lámina ${n}, escala 1:1, ${tema}`} role="note">
+  <span>LÁMINA {n}</span><span>ESCALA 1:1</span><span class="cj-t">{tema}</span>
+</div>

@@ -1,0 +1,10 @@
+---
+import { LAMINAS } from '../data/site';
+interface Props { path: string }
+const { path } = Astro.props;
+const items = LAMINAS.filter((x) => x.href !== path);
+---
+<nav class="sigue" aria-label="Otras láminas">
+  <h2>Otras láminas del plano</h2>
+  <ul>{items.map((x) => <li><a href={x.href}><b>{x.n}</b> {x.t}</a></li>)}</ul>
+</nav>
