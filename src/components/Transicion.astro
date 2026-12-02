@@ -8,6 +8,5 @@ const { titulo, id = 'transicion', oculto = false } = Astro.props;
   <slot name="dato" />
   <h2 id={`${id}-h`}>{titulo}</h2>
   <p class="trans-t">Ese pago hizo el recorrido completo en un segundo; la tarjeta de lealtad de papel del mismo mostrador sigue esperando un sello a mano. Si el negocio es tuyo, Almendro lleva ese sello al celular del cliente por menos de $1 al día.</p>
-  <a class="btn grande" href={almendroUrl('transicion', Astro.url.pathname)} rel="sponsored noopener">Crea tu tarjeta digital · 7 días gratis →</a>
-  <p class="nota">Menos de $1 al día. Sin tarjeta de crédito.</p>
+  <a class="btn grande" href={almendroUrl('transicion', Astro.url.pathname)} rel="sponsored noopener">Prueba 7 días gratis →</a>
 </section>
