@@ -27,6 +27,7 @@ const faq = [
   description="Dibuja el recorrido de tu pago con QR, NFC o transferencia: cada paso nombrado y, con tu comisión, cuánto llega al comercio. Gratis y sin registro."
   path="/como-funciona-un-pago-con-qr/"
   ld={[breadcrumbLd(migas), howToLd('Cómo pagar con un código QR', pasos), faqLd(faq)]}
+  sticky
 >
   <Migas items={migas} />
   <header class="lam-head">
@@ -35,6 +36,7 @@ const faq = [
     <p class="lead">Elige cómo se paga, escribe un monto y la comisión que cobra el proveedor del comercio. El plano te muestra cada tramo del recorrido y cuánto llega al final.</p>
   </header>
 
+  <p class="pasos-l"><span><b>1</b> Elige cómo se paga ·</span> <span><b>2</b> Escribe el monto ·</span> <span><b>3</b> Mira el plano</span></p>
   <section class="tool" id="plano" aria-label="Plano interactivo de un pago">
     <span class="ejemplo">Valores de ejemplo, en tu moneda: no son la tarifa de ningún proveedor</span>
     <form id="pl" class="pl-grid" novalidate>
@@ -74,7 +76,7 @@ const faq = [
     </div>
   </section>
 
-  <Transicion campaign="como-funciona-un-pago-con-qr" titulo="Tu cliente ya pagó con el celular: que su tarjeta de lealtad viva ahí también" oculto>
+  <Transicion titulo="Tu cliente ya pagó con el celular: que su tarjeta de lealtad viva ahí también" oculto>
     <p slot="dato" class="dato" id="t-dato"></p>
   </Transicion>
 
@@ -246,6 +248,7 @@ function calc() {
   const pctReal = monto ? (com / monto) * 100 : 0;
   $('#t-dato').textContent = `Plano dibujado: ${m.n}, ${m.t.length} tramos. De ${f(monto)}, al comercio le llegan ${f(neto)} (comisión del ${pctReal.toLocaleString('es-MX', { maximumFractionDigits: 2 })} %). Cobrar ya está resuelto; lo que hace que ese cliente vuelva es lo que guarda en el mismo celular.`;
   $('#transicion').hidden = false;
+  document.dispatchEvent(new CustomEvent('alm:resultado'));
 }
 $('#pl').addEventListener('submit', (e) => { e.preventDefault(); calc(); $('#res').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); });
 </script>

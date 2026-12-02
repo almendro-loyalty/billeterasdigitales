@@ -13,19 +13,25 @@ import { LAMINAS } from '../data/site';
 >
   <section class="hero">
     <div class="hero-g">
-      <div>
+      <div class="h-a">
         <span class="kicker">Lámina 00 · Índice del plano</span>
         <h1>Billeteras digitales explicadas en planos: cómo viaja tu pago</h1>
-        <p class="lead">Pagas con el celular y en un segundo el comercio dice «listo». En medio hubo un recorrido con varias estaciones. Aquí lo dibujamos paso por paso, con cada pieza nombrada, para que sepas qué pasa con tu dinero y qué revisar.</p>
-        <div class="acc">
-          <a class="btn" href="/como-funciona-un-pago-con-qr/#plano">Ver el plano completo</a>
-          <a class="btn sec" href="/que-es-una-billetera-digital/">Qué es una billetera digital</a>
-        </div>
+        <p class="frase">Cómo viaja un pago con QR, NFC o transferencia, paso a paso.</p>
+        <a class="btn btn-heroe" href="/como-funciona-un-pago-con-qr/">Mira cómo viaja un pago con QR</a>
       </div>
-      <figure class="plano-mini" style="margin:0">
-        <PlanoMini />
-        <div class="cajetin" aria-hidden="true"><span>LÁMINA 03</span><span>ESCALA 1:1</span><span class="cj-t">PAGO CON QR</span></div>
-      </figure>
+      <div class="h-c">
+        <p class="pasos-l"><span><b>1</b> Elige cómo se paga ·</span> <span><b>2</b> Escribe el monto ·</span> <span><b>3</b> Mira el plano</span></p>
+        <a class="plano-link" href="/como-funciona-un-pago-con-qr/" aria-label="Abrir el plano interactivo del pago con QR">
+          <figure class="plano-mini" style="margin:0">
+            <PlanoMini />
+            <div class="cajetin" aria-hidden="true"><span>LÁMINA 03</span><span>ESCALA 1:1</span><span class="cj-t">PAGO CON QR</span></div>
+          </figure>
+        </a>
+      </div>
+      <div class="h-b">
+        <p class="lead">Pagas con el celular y en un segundo el comercio dice «listo». En medio hubo un recorrido con varias estaciones. Aquí lo dibujamos paso por paso, con cada pieza nombrada, para que sepas qué pasa con tu dinero y qué revisar.</p>
+        <p><a href="/que-es-una-billetera-digital/">Qué es una billetera digital</a></p>
+      </div>
     </div>
   </section>
 
@@ -86,5 +92,5 @@ import { LAMINAS } from '../data/site';
     <p>No nombramos billeteras, bancos ni reguladores, ni damos cifras de un país: cambian seguido y no queremos que leas un dato viejo. En su lugar te decimos dónde comprobar cada cosa. Si tienes un negocio y quieres entender cómo tus clientes pagan con el celular, empieza por el <a href="/como-funciona-un-pago-con-qr/">plano interactivo del pago con QR</a>; si te interesa que vuelvan, sigue con <a href="/pagos-moviles-y-programas-de-lealtad/">pagos móviles y programas de lealtad</a>.</p>
   </article>
 
-  <Almendro campaign="home" />
+  <Almendro />
 </Base>

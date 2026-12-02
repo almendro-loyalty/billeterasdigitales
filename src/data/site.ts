@@ -1,8 +1,10 @@
 export const SITE = 'https://billeterasdigitales.com';
 export const DOMINIO = 'billeterasdigitales.com';
 export const NOMBRE = 'Plano del Pago';
-export const almendroUrl = (campaign: string) =>
-  `https://merchant.almendroapp.com/business/sign_up?utm_source=billeterasdigitales.com&utm_medium=referral&utm_campaign=${campaign}`;
+// UTM (D7): utm_campaign = <lugar>__<ruta>. lugar: bloque | transicion | barra | guia. ruta: slug de la página («home» para «/»).
+export const ruta = (path: string) => path.replace(/^\/+|\/+$/g, '') || 'home';
+export const almendroUrl = (lugar: 'bloque' | 'transicion' | 'barra' | 'guia', path: string) =>
+  `https://merchant.almendroapp.com/business/sign_up?utm_source=billeterasdigitales.com&utm_medium=referral&utm_campaign=${lugar}__${ruta(path)}`;
 
 export const NAV = [
   { href: '/que-es-una-billetera-digital/', label: 'Qué es' },

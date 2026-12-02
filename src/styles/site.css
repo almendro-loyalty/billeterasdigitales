@@ -99,7 +99,17 @@ ul.revisa li::before{content:'';position:absolute;left:2px;top:.35em;width:16px;
 
 /* Portada */
 .hero{position:relative;margin:0 calc(-1*clamp(16px,4vw,40px));padding:26px clamp(16px,4vw,40px) 30px;background:var(--motif);border-bottom:1px solid var(--linea)}
-.hero-g{display:grid;grid-template-columns:1.05fr 1fr;gap:28px;align-items:center;max-width:1100px}
+.hero-g{display:grid;grid-template-columns:1.05fr 1fr;grid-template-areas:"a c" "b c";gap:0 28px;align-items:center;max-width:1100px}
+.h-a{grid-area:a;align-self:end}
+.h-b{grid-area:b;align-self:start;margin-top:14px}
+.h-b p{margin-bottom:.4em}
+.h-c{grid-area:c}
+.hero .frase{font-size:20px;line-height:1.4;margin:0 0 16px}
+.pasos-l{font-size:15px;line-height:1.5;margin:0 0 10px}
+.pasos-l span{white-space:nowrap}
+.pasos-l b{display:inline-block;min-width:22px;height:22px;line-height:22px;text-align:center;border:1.4px solid var(--c2);border-radius:50%;color:var(--c3);margin-right:3px;font:400 11px/20px var(--fd)}
+.plano-link{display:block;text-decoration:none;color:inherit}
+.plano-link:hover .plano-mini{border-color:var(--c3)}
 .hero p.lead{font-size:18px}
 .hero .acc{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 .plano-mini{border:1.4px solid var(--c2);background:var(--c1);padding:12px 12px 8px;position:relative}
@@ -110,7 +120,8 @@ ul.revisa li::before{content:'';position:absolute;left:2px;top:.35em;width:16px;
 .laminas li .n{font:400 11px/1 var(--fd);letter-spacing:.2em;color:var(--c3);display:block;margin-bottom:10px}
 .laminas a{font:400 16px/1.35 var(--fd);color:var(--c2);text-decoration-color:var(--c3)}
 .laminas p{margin:8px 0 0;font-size:15px;color:var(--suave)}
-@media (max-width:820px){.hero-g{grid-template-columns:1fr}}
+@media (max-width:820px){.hero-g{grid-template-columns:1fr;grid-template-areas:"a" "c" "b"}.h-c{margin-top:18px}.h-b{margin-top:18px}}
+@media (max-width:640px){.hero{padding-top:8px}.hero .kicker{margin-top:12px}.hero h1{font-size:25px}.hero .frase{font-size:18px;line-height:1.35;margin-bottom:12px}.hero .pasos-l{font-size:14px}}
 
 /* Herramienta */
 .tool{border:1.4px solid var(--c2);padding:clamp(14px,3vw,24px);margin:16px 0 28px;background:var(--c1d);position:relative}
@@ -169,3 +180,8 @@ ul.revisa li::before{content:'';position:absolute;left:2px;top:.35em;width:16px;
   .sticky:hover{color:var(--c2)}
 }
 .lam-svg{display:block;width:100%;max-width:640px;height:auto;margin:6px 0 20px;background:var(--motif);border:1px solid var(--linea);padding:8px}
+
+/* T5 · D2: la barra se esconde al cargar y aparece con el primer resultado o al 50 % del scroll */
+.has-sticky .sticky{transform:translateY(110%);opacity:0;visibility:hidden;transition:transform .25s ease,opacity .25s ease,visibility 0s linear .25s}
+.has-sticky .sticky.on{transform:none;opacity:1;visibility:visible;transition:transform .25s ease,opacity .25s ease}
+@media (prefers-reduced-motion:reduce){.has-sticky .sticky,.has-sticky .sticky.on{transition:none!important}}
