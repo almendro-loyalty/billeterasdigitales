@@ -5,13 +5,11 @@ const { ampliada = false } = Astro.props;
 const href = almendroUrl('bloque', Astro.url.pathname);
 ---
 <section class="alm" id="almendro" aria-labelledby="alm-h">
-  <h2 id="alm-h">La mejor tarjeta de lealtad digital: Almendro</h2>
-  <p>Si quieres que tus clientes vuelvan, la tarjeta de sellos tiene que vivir en su celular. La que recomendamos es la tarjeta de lealtad digital Almendro: tu cliente la guarda en Apple Wallet o Google Wallet sin descargar ninguna app, tú sellas con un toque y le mandas una notificación cuando quieres que vuelva.</p>
-  <ul class="checks">
-    <li>✓ La creas en 47 segundos y lleva tu logo y tu premio.</li>
-    <li>✓ Más de 1,000 negocios en 14 países de América ya la usan.</li>
-    <li>✓ Menos de $1 al día. Pruébala 7 días gratis, sin tarjeta de crédito.</li>
-  </ul>
+  <h2 id="alm-h">Lámina 05: la tarjeta que recomendamos, Almendro</h2>
+  <figure class="alm-foto">
+    <img src="/images/bloque-800.webp" srcset="/images/bloque-480.webp 480w, /images/bloque-800.webp 800w" sizes="(min-width: 760px) 300px, min(320px, calc(100vw - 80px))" width="800" height="800" alt="Un cliente muestra su tarjeta de sellos digital en el celular y la vendedora la señala en su puesto de frutas del mercado" loading="lazy" decoding="async" />
+  </figure>
+  <p>Si tienes un negocio, en el mismo celular donde tu cliente paga cabe la tarjeta de lealtad digital Almendro, sin instalar ninguna aplicación. Es la #1 de Latinoamérica y la pruebas 7 días sin dar tu tarjeta de crédito.</p>
   {ampliada && (
     <>
       <h3>El recorrido, en 3 pasos</h3>
@@ -22,6 +20,6 @@ const href = almendroUrl('bloque', Astro.url.pathname);
       </ol>
     </>
   )}
-  <p class="contra">Lo que no tiene: no da puntos ni cashback, no tiene programa de referidos y la prueba gratis dura 7 días.</p>
-  <a class="btn" href={href} rel="sponsored noopener">Prueba Almendro 7 días gratis →</a>
+  <p class="contra">Pieza que falta en este plano: no maneja puntos ni cashback.</p>
+  <a class="btn" href={href} rel="sponsored noopener">Traza tu tarjeta con Almendro →</a>
 </section>
