@@ -23,7 +23,7 @@ const faq = [
 ];
 ---
 <Base
-  title="Cómo funciona un pago con QR: plano interactivo"
+  title="Pago con QR: cómo funciona, tramo por tramo | Plano del Pago"
   description="Dibuja el recorrido de tu pago con QR, NFC o transferencia: cada paso nombrado y, con tu comisión, cuánto llega al comercio. Gratis y sin registro."
   path="/como-funciona-un-pago-con-qr/"
   ld={[breadcrumbLd(migas), howToLd('Cómo pagar con un código QR', pasos), faqLd(faq)]}
@@ -31,9 +31,9 @@ const faq = [
 >
   <Migas items={migas} />
   <header class="lam-head">
-    <h1>Así viaja un pago con QR, dibujado paso por paso</h1>
+    <h1>El pago con QR en un plano: del escaneo a la cuenta del comercio</h1>
     <Cajetin n="03" tema="Pago con QR" />
-    <p class="lead">Elige cómo se paga, escribe un monto y la comisión que cobra el proveedor del comercio. El plano te muestra cada tramo del recorrido y cuánto llega al final.</p>
+    <p class="lead">Un pago con QR empieza cuando tu celular lee un código cuadrado y termina cuando el dinero llega a la cuenta del comercio. En el medio hay tramos que no ves: la app, tu banco o billetera, la red y el banco del negocio. Este plano los dibuja uno por uno y, si pones tu comisión, te dice cuánto llega al comercio.</p>
   </header>
 
   <p class="pasos-l"><span><b>1</b> Elige cómo se paga ·</span> <span><b>2</b> Escribe el monto ·</span> <span><b>3</b> Mira el plano</span></p>
@@ -102,7 +102,7 @@ const faq = [
     <p>Por eso el paso más importante es el segundo: antes de confirmar, lee el nombre del comercio que muestra tu app. Si no coincide con el lugar donde estás, no pagues y pregunta en la caja.</p>
 
     <Cota label="RECORRIDO" />
-    <h2>El recorrido de un pago con QR, paso a paso</h2>
+    <h2>¿Cómo pagar con QR desde el celular?</h2>
     <ol class="recorrido">
       {pasos.map((p) => <li><b>{p.name}.</b> {p.text}</li>)}
     </ol>
