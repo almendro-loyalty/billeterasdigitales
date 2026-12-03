@@ -5,6 +5,7 @@ import Cajetin from '../components/Cajetin.astro';
 import Cota from '../components/Cota.astro';
 import Sigue from '../components/Sigue.astro';
 import { breadcrumbLd, faqLd } from '../data/site';
+import BloqueGuia from '../components/BloqueGuia.astro';
 const migas = [{ name: 'Inicio', path: '/' }, { name: 'Qué es una billetera digital', path: '/que-es-una-billetera-digital/' }];
 const faq = [
   { q: '¿Una billetera digital es lo mismo que una cuenta de banco?', a: 'No siempre. Algunas billeteras son la app de una cuenta de banco; otras guardan un saldo de dinero electrónico emitido por una empresa autorizada que no es un banco; y otras solo guardan tus tarjetas sin tener tu dinero. Las condiciones de uso dicen cuál es tu caso.' },
@@ -107,6 +108,7 @@ const faq = [
       <h2>Preguntas frecuentes</h2>
       {faq.map((f) => (<><h3>{f.q}</h3><p>{f.a}</p></>))}
     </section>
+    <BloqueGuia tema="tu dinero dentro de una billetera digital" ruta="/que-es-una-billetera-digital/" />
     <Sigue path="/que-es-una-billetera-digital/" />
   </article>
 </Base>

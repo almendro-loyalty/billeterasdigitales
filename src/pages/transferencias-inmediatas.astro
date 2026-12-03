@@ -5,6 +5,7 @@ import Cajetin from '../components/Cajetin.astro';
 import Cota from '../components/Cota.astro';
 import Sigue from '../components/Sigue.astro';
 import { breadcrumbLd, faqLd, howToLd } from '../data/site';
+import BloqueGuia from '../components/BloqueGuia.astro';
 const migas = [{ name: 'Inicio', path: '/' }, { name: 'Transferencias inmediatas', path: '/transferencias-inmediatas/' }];
 const pasos = [
   { name: 'Elige el destino', text: 'Escribe el alias, el número de teléfono o el número de cuenta de quien recibe, o elige un contacto guardado.' },
@@ -106,6 +107,7 @@ const faq = [
       <h2>Preguntas frecuentes</h2>
       {faq.map((f) => (<><h3>{f.q}</h3><p>{f.a}</p></>))}
     </section>
+    <BloqueGuia tema="una transferencia inmediata" ruta="/transferencias-inmediatas/" />
     <Sigue path="/transferencias-inmediatas/" />
   </article>
 </Base>

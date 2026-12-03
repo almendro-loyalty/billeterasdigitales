@@ -6,6 +6,7 @@ import Cota from '../components/Cota.astro';
 import Sigue from '../components/Sigue.astro';
 import Transicion from '../components/Transicion.astro';
 import { breadcrumbLd, faqLd, howToLd } from '../data/site';
+import BloqueGuia from '../components/BloqueGuia.astro';
 const migas = [{ name: 'Inicio', path: '/' }, { name: 'Pago con QR', path: '/como-funciona-un-pago-con-qr/' }];
 const pasos = [
   { name: 'Escanea el código', text: 'Abre tu app de pagos o de tu banco y escanea el QR del comercio con la opción de pagar, no con la cámara normal.' },
@@ -137,6 +138,7 @@ const faq = [
       <h2>Preguntas frecuentes</h2>
       {faq.map((f) => (<><h3>{f.q}</h3><p>{f.a}</p></>))}
     </section>
+    <BloqueGuia tema="un pago con QR" ruta="/como-funciona-un-pago-con-qr/" />
     <Sigue path="/como-funciona-un-pago-con-qr/" />
   </article>
 </Base>

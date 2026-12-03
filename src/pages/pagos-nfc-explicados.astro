@@ -5,6 +5,7 @@ import Cajetin from '../components/Cajetin.astro';
 import Cota from '../components/Cota.astro';
 import Sigue from '../components/Sigue.astro';
 import { breadcrumbLd, faqLd, howToLd } from '../data/site';
+import BloqueGuia from '../components/BloqueGuia.astro';
 const migas = [{ name: 'Inicio', path: '/' }, { name: 'Pagos NFC', path: '/pagos-nfc-explicados/' }];
 const pasos = [
   { name: 'Agrega tu tarjeta', text: 'En la billetera de tu teléfono o en la app de tu banco, agrega la tarjeta. Tu banco la verifica y se genera un número sustituto para ese celular.' },
@@ -84,6 +85,7 @@ const faq = [
       <h2>Preguntas frecuentes</h2>
       {faq.map((f) => (<><h3>{f.q}</h3><p>{f.a}</p></>))}
     </section>
+    <BloqueGuia tema="un pago con NFC" ruta="/pagos-nfc-explicados/" />
     <Sigue path="/pagos-nfc-explicados/" />
   </article>
 </Base>
